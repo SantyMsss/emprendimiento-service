@@ -14,6 +14,12 @@ public interface EmprendimientoRepository extends JpaRepository<Emprendimiento, 
     // Buscar emprendimientos por emprendedor
     List<Emprendimiento> findByEmprendedorId(Long emprendedorId);
 
+    // Verificar si un emprendedor tiene emprendimientos
+    boolean existsByEmprendedorId(Long emprendedorId);
+
+    // Contar emprendimientos por emprendedor
+    long countByEmprendedorId(Long emprendedorId);
+
     // Buscar por categoría
     List<Emprendimiento> findByCategoria(String categoria);
 

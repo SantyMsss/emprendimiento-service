@@ -130,6 +130,26 @@ Obtiene la información completa de un emprendimiento específico.
 
 ---
 
+### 2.1. Verificar Existencia de Emprendimiento
+
+Verifica si un emprendimiento existe sin obtener todos sus datos. Útil para validaciones antes de crear productos.
+
+**Endpoint**: `GET /api/emprendimientos/{id}/existe`
+
+**Parámetros**:
+- `id` (path): ID del emprendimiento a verificar
+
+**Ejemplo**: `GET /api/emprendimientos/1/existe`
+
+**Response**: `200 OK`
+```json
+true
+```
+
+**Uso**: Este endpoint es especialmente útil antes de crear productos asociados a un emprendimiento, para validar que el emprendimiento existe.
+
+---
+
 ### 3. Listar Todos los Emprendimientos
 
 Obtiene la lista completa de emprendimientos registrados.

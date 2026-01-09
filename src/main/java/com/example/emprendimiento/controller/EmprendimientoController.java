@@ -32,6 +32,12 @@ public class EmprendimientoController {
         return ResponseEntity.ok(emprendimiento);
     }
 
+    @GetMapping("/{id}/existe")
+    public ResponseEntity<Boolean> verificarExistencia(@PathVariable Long id) {
+        boolean existe = emprendimientoService.existeEmprendimiento(id);
+        return ResponseEntity.ok(existe);
+    }
+
     @GetMapping
     public ResponseEntity<List<EmprendimientoResponseDTO>> obtenerTodosLosEmprendimientos() {
         List<EmprendimientoResponseDTO> emprendimientos = emprendimientoService.obtenerTodosLosEmprendimientos();
@@ -43,6 +49,18 @@ public class EmprendimientoController {
             @PathVariable Long emprendedorId) {
         List<EmprendimientoResponseDTO> emprendimientos = emprendimientoService.obtenerEmprendimientosPorEmprendedor(emprendedorId);
         return ResponseEntity.ok(emprendimientos);
+    }
+
+    @GetMapping("/emprendedor/{emprendedorId}/tiene-emprendimientos")
+    public ResponseEntity<Boolean> tieneEmprendimientos(@PathVariable Long emprendedorId) {
+        boolean tieneEmprendimientos = emprendimientoService.tieneEmprendimientos(emprendedorId);
+        return ResponseEntity.ok(tieneEmprendimientos);
+    }
+
+    @GetMapping("/emprendedor/{emprendedorId}/contar")
+    public ResponseEntity<Long> contarEmprendimientos(@PathVariable Long emprendedorId) {
+        long cantidad = emprendimientoService.contarEmprendimientos(emprendedorId);
+        return ResponseEntity.ok(cantidad);
     }
 
     @GetMapping("/buscar/categoria")

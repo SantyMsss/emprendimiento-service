@@ -34,6 +34,11 @@ public class EmprendimientoService {
     }
 
     @Transactional(readOnly = true)
+    public boolean existeEmprendimiento(Long id) {
+        return emprendimientoRepository.existsById(id);
+    }
+
+    @Transactional(readOnly = true)
     public List<EmprendimientoResponseDTO> obtenerTodosLosEmprendimientos() {
         return emprendimientoRepository.findAll()
                 .stream()
@@ -47,6 +52,16 @@ public class EmprendimientoService {
                 .stream()
                 .map(emprendimientoMapper::toResponseDTO)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public boolean tieneEmprendimientos(Long emprendedorId) {
+        return emprendimientoRepository.existsByEmprendedorId(emprendedorId);
+    }
+
+    @Transactional(readOnly = true)
+    public long contarEmprendimientos(Long emprendedorId) {
+        return emprendimientoRepository.countByEmprendedorId(emprendedorId);
     }
 
     @Transactional(readOnly = true)
